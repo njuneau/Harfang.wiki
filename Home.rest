@@ -16,3 +16,10 @@ Releases
 * 0.3 (Released on 2012-11-25)
 * 0.4 (Released 2013-08-07)
 * 1.0.0 (In development)
+
+Framework goals and target audience
+-----------------------------------
+
+Take a look here_ to learn more about the framework and if it fits your needs.
+
+.. _here: Framework-goals
