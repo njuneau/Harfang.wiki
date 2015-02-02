@@ -1,0 +1,5 @@
+Navigation
+==========
+
+* `Home <Home>`_
+* `Goals <Framework-goals>`_
