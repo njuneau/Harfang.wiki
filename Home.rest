@@ -15,7 +15,7 @@ Releases
 * 0.2 (Released 2012-04-20)
 * 0.3 (Released on 2012-11-25)
 * 0.4 (Released 2013-08-07)
-* 1.0.0 (In development)
+* 1.0.0 (In development as the 0.5 branch)
 
 Framework goals and target audience
 -----------------------------------
