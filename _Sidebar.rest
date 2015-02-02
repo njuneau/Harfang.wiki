@@ -4,5 +4,5 @@ Navigation
 * `Home <Home>`_
 * `Framework goals <Framework-goals>`_
 * Documentation
- * Actual
- * Legacy
+   * Actual
+   * Legacy
