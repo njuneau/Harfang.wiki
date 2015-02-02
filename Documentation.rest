@@ -1,0 +1,16 @@
+Documentation home
+------------------
+
+There are two versions of the documentation. The legacy documentation, which is hosted on the old Haxe community Wiki and the most recent documentation, hosted here.
+
+Current documentation
+---------------------
+
+The documentation will be rewritten here since the old Haxe community wiki has been discontinued. However, you can still use the old wiki as a reference for the Harfang releases up to 0.4.
+
+Legacy documentation
+--------------------
+
+The legacy documentation can be found on the `old Haxe community wiki`_. It will probably be transfered here in in time. The documentation you find on the Haxe community wiki concerns versions 0.1 to 0.4 of the framework. Version 1.0.0 will be fully documented here. If you are currently using the 0.5 branch (which is going to be released as the 1.0.0 version), most of the documentation should still apply.
+
+.. _old Haxe community wiki: http://old.haxe.org/com/libs/harfang
