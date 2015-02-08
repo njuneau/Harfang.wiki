@@ -3,10 +3,10 @@ Here you find information about developing applications using Harfang and also s
 Tutorials
 `````````
 
-* `Your first Harfang controller (Version 1.0) <Your first Harfang controller - 1.0>`_
+* `Your first Harfang controller (Version 1.0) <Your-first-Harfang-controller-1.0>`_
 
 Guides
 ``````
 
-* `Anatomy of the framework <Framework anatomy>`_
-* `Contributing code <Contributing code>`_
+* `Anatomy of the framework <Framework-anatomy>`_
+* `Contributing code <Contributing-code>`_
