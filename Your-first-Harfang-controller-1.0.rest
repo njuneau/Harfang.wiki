@@ -66,3 +66,89 @@ The thing that will probably appear foreign to most is the *--macro* directive::
 This means that the *setServerConfigurationClass* method will be called at compile-time. What does it do? It specifies where the framework will be able to find the server configuration class (in our particular case, it's the *HelloProject* class of the *hello* package). The server configuration mainly instructs the framework on where to find the modules.
 
 Historically, the framework used the *server.UserConfiguration* class as a hard-coded configuration class. The user was not able to specify its own class. To remain backward-compatible, *server.UserConfiguration* is still the default configuration class that Harfang will look for, should the *--macro* instruction be omitted from the build file. However, you should always define your configuration class explicitly depending on your project structure.
+
+Creating the server configuration
+---------------------------------
+
+Harfang doesn't rely on a configuration file. It rather relies on a class that will be defined by the developer to provide the configuration. Therefore, the developer is not forced to use a particular file format. He or she is not even forced to read the configuration from a file on disk or from a database. It will be up to the developer to decide if the configuration can be maintained as part of the code separated in files.
+
+Also keep in mind that although Harfang needs the configuration class, it may not be the class that holds all of your application's configuration. Since Harfang mainly acts as a controller, it doesn't need information about your database credentials or URLs to external Web services. If your application needs specific configuration that is outside the scope of Harfang's, remember that it doesn't need to be contained all the configuration class.
+
+Here is the content of **src/hello/HelloProject.hx**:
+
+.. code:: haxe
+
+  package hello;
+  
+  import harfang.configuration.AbstractServerConfiguration;
+  import hello.HelloModule;
+  
+  /**
+   * This is our Harfang configuration class
+   */
+  class HelloProject extends AbstractServerConfiguration {
+  
+      /**
+       * Creates the configuration
+       */
+      public function new() {
+          super();
+      }
+      
+      /**
+       * This is called when the framework is initialized. For Neko/PHP targets,
+       * this means that every time a request is made, this is among the first
+       * bits of code that is called.
+       */
+      public override function init() : Void {
+          super.init();
+          
+          this.addModule(new HelloModule());
+      }
+  
+  }
+
+As you can see, the configuration here is pretty straightforward. Here, our configuration class implements the only mandatory method from  *AbstractServerConfiguration*, *init*. The *init* method is where you will add your modules to the application. You can also perform other initialization mechanic there as it's among the first methods called in the application.
+
+Why not use the constructor? Because the constructor's parameters can not be defined as part of the framework's interface. Suppose that the someday the frameworks needs to pass some information to the *init* method, these changes will be directly visible from the class' interface. Moreover, the *AbstractServerConfiguration* class is just a default implementation of the *ServerConfiguration* interface. interfaces don't have constructor definitions.
+
+Creating the module
+-------------------
+
+If you try to compile the project at this point, an error will be triggered since no "HelloModule" exists yet. Let's create the module which will contain our controllers! Create a file in the **src/hello/** folder named **HelloModule.hx**.
+
+Here is the content of our **src/hello/HelloModule.hx** file:
+
+.. code:: haxe
+
+  package hello;
+  
+  import harfang.module.AbstractModule;
+  import harfang.url.URLMappingFactory;
+  
+  import hello.HelloController;
+  
+  /**
+   * This is our Hello module
+   */
+  class HelloModule extends AbstractModule {
+  
+      /**
+       * Module creation
+       */
+      public function new() {
+          super();
+          
+          // Map the "HelloController" to URLs defined with the "URL" meta tag
+          URLMappingFactory.mapController(this, HelloController, "URL");
+      }
+      
+  }
+
+Modules are responsible for mapping controllers to URLs. In fact, although it is not directly not seen from our implementation, the module is used to store a list of **URL mappings** which are scanned by the framework to find a match with the user's request.
+
+Why don't we see it directly? Because this particular module implementation uses **URLMappingFactory**, which uses compile-time macros to map URLs to controllers. You are not forced to use macros - in fact, all that the macros do in **URLMappingFactory** is call methods that already exist in **AbstractModule** or create data that you can later add to your module.
+
+The advantage of using the *URLMappingFactory* is that it can scan your controllers for metadata in order to create URL mappings. Therefore, instead of having to manually specify the URLs and their matching controllers in the module, you can write the URLs straight in the controllers. In the end, all the URL mapping information is stored in the module, but you'll be able to easily see the defined URLs in the controllers.
+
+As you may have noticed by now, the controllers are not strictly bound to URLs - modules link controllers to URLs. In theory, you could use a controller in different modules with different URLs. Controllers define the behavior and parameters needed for a particular action, but how these action and parameters are mapped to URLs is not the job of the controller.
