@@ -1,0 +1,64 @@
+Creating your first Harfang controller
+======================================
+
+This tutorial will guide you through the creation of your first Harfang-based controller from scratch. Hence, you will learn how to:
+
+#. Create a new project
+#. Create a new module
+#. Create a new controller
+
+Creating a new project
+----------------------
+
+Our project will consist of a single module with a single controller that will handle simple queries.
+
+The first step into getting a controller up and running is to set up a project.
+
+Usually, projects are laid out using this hierarchical structure::
+
+  > Project (top level)
+    |
+    |--> Modules
+      |
+      |--> Controllers
+
+A project can be, for a example, a news Web site. The Web site's news archive would be a module and the archive's functionality (displaying a news article, searching for an article)... would be the controllers' job.
+
+However, this is just a proposed structure. One could create a Web application in a single module, having all the features separated in controllers.
+
+Modules could also be used to create project-independent, reusable components. For example, one could create a full-featured forum module that can be embedded in many projects.
+
+Please note that the aforementioned structure (Project -> Modules -> Controllers) does **not** represent a directory structure, but a *logical* structure. The tutorial will map that logical structure to directories since it'll be easier to follow, but your project might use an entirely different directory layout and still work perfectly well.
+
+So, without further ado, let's create our first Harfang project!
+
+Create a project structure using files and folders that should looks like this::
+
+  hello/
+    build.hxml
+    src/
+        hello/
+          HelloProject.hx
+    out/
+
+The "build.hxml" file should have the following content:
+
+.. code:: hxml
+
+  -cp src
+  -lib Harfang
+  -neko out/index.n
+  -main harfang.server.ServerMain
+  --macro harfang.server.ServerMain.setServerConfigurationClass('hello.HelloProject')
+
+If you are familiar with Haxe, you'll recognize the standard options : *-cp* for the class path, *lib* to include the **Harfang** library from Haxelib, *-neko* to use **Neko** as the compiling target and *-main* to specify the project's entry point, which will be **Harfang** itself.
+
+Notice that the entry point is provided by Harfang and not your own code. This is because the framework is built around the concept of *inversion of control*. The framework manages the application's lifecycle, and you plug your components so they can be called at the right time during that lifecycle.
+
+The thing that will probably appear foreign to most is the *--macro* directive::
+
+  --macro harfang.server.ServerMain.setServerConfigurationClass('hello.HelloProject')
+
+This means that the *setServerConfigurationClass* method will be called at compile-time. What does it do? It specifies where the framework will be able to find the server configuration class (in our particular case, it's the *HelloProject* class of the *hello* package). The server configuration mainly instructs the framework on where to find the modules.
+
+Historically, the framework used the *server.UserConfiguration* class as a hard-coded configuration class. The user was not able to specify its own class. To remain backward-compatible, *server.UserConfiguration* is still the default configuration class that Harfang will look for, should the *--macro* instruction be omitted from the build file. However, you should always define your configuration class explicitly depending on your project structure.
