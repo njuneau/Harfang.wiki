@@ -32,7 +32,7 @@ However, this is just a proposed structure. One could create a Web application i
 
 Modules could also be used to create project-independent, reusable components. For example, one could create a full-featured forum module that can be embedded in many projects.
 
-Please note that the aforementioned structure (Project -> Modules -> Controllers) does **not** represent a directory structure, but a *logical* structure. The tutorial will map that logical structure to directories since it'll be easier to follow, but your project might use an entirely different directory layout and still work perfectly well.
+Please note that the aforementioned structure (Project -> Modules -> Controllers) does **not** represent a directory structure, but a *logical* structure.
 
 So, without further ado, let's create our first Harfang project!
 
@@ -43,6 +43,8 @@ Create a project structure using files and folders that should looks like this::
     src/
         hello/
           HelloProject.hx
+          HelloModule.hx
+          HelloController.hx
     out/
 
 The "build.hxml" file should have the following content:
@@ -115,7 +117,7 @@ Why not use the constructor? Because the constructor's parameters can not be def
 Creating the module
 -------------------
 
-If you try to compile the project at this point, an error will be triggered since no "HelloModule" exists yet. Let's create the module which will contain our controllers! Create a file in the **src/hello/** folder named **HelloModule.hx**.
+If you try to compile the project at this point, an error will be triggered since no "HelloModule" exists yet. Let's create the module which will contain our controllers!
 
 Here is the content of our **src/hello/HelloModule.hx** file:
 
@@ -152,3 +154,60 @@ Why don't we see it directly? Because this particular module implementation uses
 The advantage of using the *URLMappingFactory* is that it can scan your controllers for metadata in order to create URL mappings. Therefore, instead of having to manually specify the URLs and their matching controllers in the module, you can write the URLs straight in the controllers. In the end, all the URL mapping information is stored in the module, but you'll be able to easily see the defined URLs in the controllers.
 
 As you may have noticed by now, the controllers are not strictly bound to URLs - modules link controllers to URLs. In theory, you could use a controller in different modules with different URLs. Controllers define the behavior and parameters needed for a particular action, but how these action and parameters are mapped to URLs is not the job of the controller.
+
+Creating the controller
+-----------------------
+
+At last, we arrive at the much anticipated step of creating our controller! This is the place where the request will actually be processed.
+
+Here is the content of **src/hello/HelloController.hx**:
+
+.. code:: haxe
+
+  package hello;
+  
+  import neko.Lib;
+  
+  import harfang.controller.AbstractController;
+  
+  /**
+   * And here is our controller! This is where requests are handled!
+   */
+  class HelloController extends AbstractController {
+      
+      /**
+       * The index action
+       */
+      @URL("^/$")
+      public function index() : Void {
+          Lib.print("Hello world!");
+      }
+      
+      /**
+       * The greet action, where we greet a guest using a name found in the URL
+       */
+      @URL("^/([a-zA-Z]+)/$")
+      public function greet(name : String) : Void {
+          Lib.print("Hello " + name + "!");
+      }
+  
+  }
+
+The controller defines two actions - **index** and **greet**. The **index** action, as you can see from the URL metadata tag, will just print "Hello world!" when the user enters the root URL. The **greet** action will print the name that has been sent in the URL. For example, entering the URL "/alice" will actually cause the *greet* method to print "Hello alice!".
+
+Since we defined in our **HelloModule** that the **URL** meta tag would be scanned for URLs, we can see here which URLs is bound to which method.
+
+As you can see, the URLs here are defined using regular expressions. By default, **URLMappingFactory** will create **ERegURLMapping** instances.**ERegURLMapping** is the default **URLMapping** implementation that is provided by the Harfang framework. This implementation lets you map controller methods to URLs using regular expressions in which capture groups (groups enclosed in parentheses in the regex) are sent to the controller's method as string parameters.
+
+The controller makes use of neko Lib's "print" method. However, should you have used the PHP target, you would have used php Lib's "print".
+
+Compiling and running
+---------------------
+
+Now, we are ready to compile and run the project! Go to the project's root folder and run **haxe build.hxml**. This should create an "index.n" file in the "out" folder. Navigate to the "out" folder and run the following command::
+
+  nekotools server -rewrite
+
+This will launch Neko's test server. Go to the address specified in the command's output in your browser using the HTTP protocol. It should display "Hello world!". If you go to "/alice", it should display "Hello alice!".
+
+You have now written your first Harfang controller!
