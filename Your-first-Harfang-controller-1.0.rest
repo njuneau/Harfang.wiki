@@ -126,7 +126,7 @@ Here is the content of our **src/hello/HelloModule.hx** file:
   package hello;
   
   import harfang.module.AbstractModule;
-  import harfang.url.URLMappingFactory;
+  import harfang.url.ERegURLMappingFactory;
   
   import hello.HelloController;
   
@@ -142,18 +142,18 @@ Here is the content of our **src/hello/HelloModule.hx** file:
           super();
           
           // Map the "HelloController" to URLs defined with the "URL" meta tag
-          URLMappingFactory.mapController(this, HelloController, "URL");
+          ERegURLMappingFactory.mapHttpController(this, HelloController, "URL");
       }
       
   }
 
-Modules are responsible for mapping controllers to URLs. In fact, although it is not directly not seen from our implementation, the module is used to store a list of **URL mappings** which are scanned by the framework to find a match with the user's request.
+Modules are responsible for mapping controllers to URLs. In fact, although it is not directly seen from our implementation, the module is used to store a list of **URL mappings** which are scanned by the framework to find a match with the user's request.
 
-Why don't we see it directly? Because this particular module implementation uses **URLMappingFactory**, which uses compile-time macros to map URLs to controllers. You are not forced to use macros - in fact, all that the macros do in **URLMappingFactory** is call methods that already exist in **AbstractModule** or create data that you can later add to your module.
+Why don't we see it directly? Because this particular module implementation uses **ERegURLMappingFactory**, which uses compile-time macros to map URLs to controllers. You are not forced to use macros - in fact, all that the macros do in **URLMappingFactory** is call methods that already exist in **AbstractModule** or create data that you can later add to your module.
 
-The advantage of using the *URLMappingFactory* is that it can scan your controllers for metadata in order to create URL mappings. Therefore, instead of having to manually specify the URLs and their matching controllers in the module, you can write the URLs straight in the controllers. In the end, all the URL mapping information is stored in the module, but you'll be able to easily see the defined URLs in the controllers.
+The advantage of using the *ERegURLMappingFactory* is that it can scan your controllers for metadata in order to create URL mappings. Therefore, instead of having to manually specify the URLs and their matching controllers in the module, you can write the URLs straight in the controllers. In the end, all the URL mapping information is stored in the module, but you'll be able to easily see the defined URLs in the controllers.
 
-As you may have noticed by now, the controllers are not strictly bound to URLs - modules link controllers to URLs. In theory, you could use a controller in different modules with different URLs. Controllers define the behavior and parameters needed for a particular action, but how these action and parameters are mapped to URLs is not the job of the controller.
+As you may have noticed by now, the controllers are not strictly bound to URLs - modules link controllers to URLs. In theory, you could use a controller in different modules with different URLs. Controllers define the behaviour and parameters needed for a particular action, but how these action and parameters are mapped to URLs is not the job of the controller.
 
 Creating the controller
 -----------------------
@@ -197,7 +197,7 @@ The controller defines two actions - **index** and **greet**. The **index** acti
 
 Since we defined in our **HelloModule** that the **URL** meta tag would be scanned for URLs, we can see here which URLs is bound to which method.
 
-As you can see, the URLs here are defined using regular expressions. By default, **URLMappingFactory** will create **ERegURLMapping** instances.**ERegURLMapping** is the default **URLMapping** implementation that is provided by the Harfang framework. This implementation lets you map controller methods to URLs using regular expressions in which capture groups (groups enclosed in parentheses in the regex) are sent to the controller's method as string parameters.
+As you can see, the URLs here are defined using regular expressions. **ERegURLMappingFactory** creates **ERegURLMapping** instances.**ERegURLMapping** is the default **URLMapping** implementation that is provided by the Harfang framework. This implementation lets you map controller methods to URLs using regular expressions in which capture groups (groups enclosed in parentheses in the regex) are sent to the controller's method as string parameters.
 
 The controller makes use of neko Lib's "print" method. However, should you have used the PHP target, you would have used php Lib's "print".
 
