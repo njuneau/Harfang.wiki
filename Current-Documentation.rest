@@ -4,7 +4,7 @@ Tutorials
 `````````
 
 * `Your first Harfang controller (Version 1.0) <Your-first-Harfang-controller-1.0>`_
-* `Using class Metadata to generate URL mappings (Version 1.0) <Using-class-Metadata-to-generate-URL-Mappings-1.0> 
+* `Using class Metadata to generate URL mappings (Version 1.0) <Using-class-Metadata-to-generate-URL-Mappings-1.0>`
 
 Guides
 ``````
