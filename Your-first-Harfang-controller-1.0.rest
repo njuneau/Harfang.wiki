@@ -212,7 +212,7 @@ This will launch Neko's test server. Using a browser, go to the address specifie
 
 You have now written your first Harfang controller!
 
-Up next : Using class Metadata_ and Macros_ to generate your URL mappings!
+Up next : `Using class Metadata and Macros to generate your URL mappings`_!
 
 .. [1] `Inversion of control <https://en.wikipedia.org/wiki/Inversion_of_control>`_
 .. _Metadata: http://haxe.org/manual/lf-metadata.html
@@ -220,3 +220,4 @@ Up next : Using class Metadata_ and Macros_ to generate your URL mappings!
 .. _EReg: http://api.haxe.org/EReg.html
 .. _Neko Lib: http://api.haxe.org/neko/Lib.html
 .. _PHP Lib: http://api.haxe.org/php/Lib.html
+.. Using class Metadata and Macros to generate your URL mappings: Using-class-Metadata-to-generate-URL-Mappings-1.0
