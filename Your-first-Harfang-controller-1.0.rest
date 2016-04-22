@@ -28,15 +28,15 @@ Usually, projects are laid out using this hierarchical structure::
 
 A project can be, for a example, a news Web site. The Web site's news archive would be a module and the archive's functionality (displaying a news article, searching for an article)... would be the controllers' job.
 
-However, this is just a proposed structure. One could create a Web application in a single module, having all the features separated in controllers.
+However, this is just a suggested structure. One could create a Web application in a single module, having all the features separated in controllers. Another could create a Web application using multiple distinct modules.
 
 Modules could also be used to create project-independent, reusable components. For example, one could create a full-featured forum module that can be embedded in many projects.
 
 Please note that the aforementioned structure (Project -> Modules -> Controllers) does **not** represent a directory structure, but a *logical* structure.
 
-So, without further ado, let's create our first Harfang project!
+So, without further ado, let's create our first *Harfang* project!
 
-Create a project structure using files and folders that should looks like this::
+Create a project structure using files and folders that looks like this::
 
   hello/
     build.hxml
@@ -54,27 +54,25 @@ The "build.hxml" file should have the following content:
   -cp src
   -lib Harfang
   -neko out/index.n
-  -main harfang.server.ServerMain
-  --macro harfang.server.ServerMain.setServerConfigurationClass('hello.HelloProject')
+  -main harfang.ServerMain
+  --macro harfang.ServerMain.setServerConfigurationClass('hello.HelloProject')
 
-If you are familiar with Haxe, you'll recognize the standard options : *-cp* for the class path, *lib* to include the **Harfang** library from Haxelib, *-neko* to use **Neko** as the compiling target and *-main* to specify the project's entry point, which will be **Harfang** itself.
+If you are familiar with Haxe, you'll recognize the standard options : *-cp* for the class path, *lib* to include the **Harfang** library from Haxelib, *-neko* to use **Neko** as the output target and *-main* to specify the compiled software's entry point. The entry point for our application will be **Harfang** itself.
 
-Notice that the entry point is provided by Harfang and not your own code. This is because the framework is built around the concept of *inversion of control*. The framework manages the application's lifecycle, and you plug your components so they can be called at the right time during that lifecycle.
+Notice that the entry point is provided by Harfang and not your own code. This is because the framework is built around the concept of IOC [1]_. The framework manages the application's lifecycle, and you plug in your components so they can be called at the right time.
 
 The thing that will probably appear foreign to most is the *--macro* directive::
 
-  --macro harfang.server.ServerMain.setServerConfigurationClass('hello.HelloProject')
+  --macro harfang.ServerMain.setServerConfigurationClass('hello.HelloProject')
 
-This means that the *setServerConfigurationClass* method will be called at compile-time. What does it do? It specifies where the framework will be able to find the server configuration class (in our particular case, it's the *HelloProject* class of the *hello* package). The server configuration mainly instructs the framework on where to find the modules.
+This means that the *setServerConfigurationClass* macro will be called at compile-time. It specifies where the framework will be able to find the server configuration class (in our particular case, it's the *HelloProject* class of the *hello* package). The server configuration mainly instructs the framework on where to find the modules.
 
-Historically, the framework used the *server.UserConfiguration* class as a hard-coded configuration class. The user was not able to specify its own class. To remain backward-compatible, *server.UserConfiguration* is still the default configuration class that Harfang will look for, should the *--macro* instruction be omitted from the build file. However, you should always define your configuration class explicitly depending on your project structure.
+Historically, the framework used the *server.UserConfiguration* class as a hard-coded configuration class. The user was not able to specify its own class. To remain backward-compatible, *server.UserConfiguration* remains the default configuration class that Harfang will look for, should the *--macro* instruction be omitted from the build file. However, you should always define your configuration class explicitly depending on your project structure.
 
 Creating the server configuration
 ---------------------------------
 
-Harfang doesn't rely on a configuration file. It rather relies on a class that will be defined by the developer to provide the configuration. Therefore, the developer is not forced to use a particular file format. He or she is not even forced to read the configuration from a file on disk or from a database. It will be up to the developer to decide if the configuration can be maintained as part of the code separated in files.
-
-Also keep in mind that although Harfang needs the configuration class, it may not be the class that holds all of your application's configuration. Since Harfang mainly acts as a controller, it doesn't need information about your database credentials or URLs to external Web services. If your application needs specific configuration that is outside the scope of Harfang's, remember that it doesn't need to be contained all the configuration class.
+Harfang doesn't rely on a configuration file. It rather relies on a configuration class instance. Therefore, the developer is not forced to use a particular file format.
 
 Here is the content of **src/hello/HelloProject.hx**:
 
@@ -110,23 +108,22 @@ Here is the content of **src/hello/HelloProject.hx**:
   
   }
 
-As you can see, the configuration here is pretty straightforward. Here, our configuration class implements the only mandatory method from  *AbstractServerConfiguration*, *init*. The *init* method is where you will add your modules to the application. You can also perform other initialization mechanic there as it's among the first methods called in the application.
+As you can see, the configuration here is pretty straightforward. Our configuration class implements the only mandatory method from  *AbstractServerConfiguration*, *init*. The *init* method is where your modules are added to the application. You can also perform other initialization mechanic in *init* as it is among the first methods called in the application.
 
-Why not use the constructor? Because the constructor's parameters can not be defined as part of the framework's interface. Suppose that the someday the frameworks needs to pass some information to the *init* method, these changes will be directly visible from the class' interface. Moreover, the *AbstractServerConfiguration* class is just a default implementation of the *ServerConfiguration* interface. interfaces don't have constructor definitions.
+Why not use the constructor? Because the constructor's parameters can not be defined as part of the API's interface. Suppose that someday the framework needs to pass some information to the *init* method. These changes will be directly visible from the class' interface. Moreover, the *AbstractServerConfiguration* class is just a default implementation of the *ServerConfiguration* interface. interfaces by themselves don't sport a constructor definition.
 
 Creating the module
 -------------------
 
 If you try to compile the project at this point, an error will be triggered since no "HelloModule" exists yet. Let's create the module which will contain our controllers!
 
-Here is the content of our **src/hello/HelloModule.hx** file:
+Here is the content of **src/hello/HelloModule.hx**:
 
 .. code:: haxe
 
   package hello;
   
   import harfang.module.AbstractModule;
-  import harfang.url.ERegURLMappingFactory;
   
   import hello.HelloController;
   
@@ -141,24 +138,33 @@ Here is the content of our **src/hello/HelloModule.hx** file:
       public function new() {
           super();
           
-          // Map the "HelloController" to URLs defined with the "URL" meta tag
-          ERegURLMappingFactory.mapHttpController(this, HelloController, "URL");
+          this.addERegURLMapping("^/$", "", HelloController, "index");
+          this.addERegURLMapping("^/([a-zA-Z]+)/$", HelloController, "greet");
       }
       
   }
 
-Modules are responsible for mapping controllers to URLs. In fact, although it is not directly seen from our implementation, the module is used to store a list of **URL mappings** which are scanned by the framework to find a match with the user's request.
+Modules are responsible for mapping controllers to URLs. In this case, we are mapping two patterns:
 
-Why don't we see it directly? Because this particular module implementation uses **ERegURLMappingFactory**, which uses compile-time macros to map URLs to controllers. You are not forced to use macros - in fact, all that the macros do in **URLMappingFactory** is call methods that already exist in **AbstractModule** or create data that you can later add to your module.
+* The "/" URL maps to **HelloController**'s **index** method.
+* An URL containing a sequence of alphanumeric characters ("/abcdef/") maps to **HelloController**'s **greet** method.
 
-The advantage of using the *ERegURLMappingFactory* is that it can scan your controllers for metadata in order to create URL mappings. Therefore, instead of having to manually specify the URLs and their matching controllers in the module, you can write the URLs straight in the controllers. In the end, all the URL mapping information is stored in the module, but you'll be able to easily see the defined URLs in the controllers.
+By default in Harfang, mappings between URLs and controller methods are done with regular expression patterns. Any regex capture group will be forwarded, in order, as parameters to the controller.
 
-As you may have noticed by now, the controllers are not strictly bound to URLs - modules link controllers to URLs. In theory, you could use a controller in different modules with different URLs. Controllers define the behaviour and parameters needed for a particular action, but how these action and parameters are mapped to URLs is not the job of the controller.
+The second argument of *addERegURLMapping* contains regular expression flags. Internally, an `EReg`_ instance is used and as the API indicates, sending **null** to any of the EReg constructor's parameters leads to an undefined result. This is why, even though it may often be left empty, the regular expression flag argument is mandatory.
+
+Since our alphabetic URL contained a capture group around the alphabetic character sequence, it will be sent to the "greet" method. For example, if the user enters "/abc/", "abc" will be sent as a parameter.
+
+It is also possible to generate URL mappings using class `Metadata`_ and `Macros`_, but this will be part of another tutorial. In the end, the macros will call the same methods you would for mapping URLs manually.
+
+As you may have noticed by now, the controllers are not strictly bound to URLs. Modules link controllers to URLs. In theory, you could the same controller in different modules with different URLs. Controllers define the behaviour and parameters needed for a particular action, but how these action and parameters are mapped to URLs is not the job of the controller itself.
+
+It is also important to note that although URL mappings are, by default, implemented using regular expressions, you can define your own URL mapping implementation. Using the AbstractModule class' **addURLMapping** method, you can add any URLMapping implementation to your module. This gives you full control on the way URLs are mapped in the framework. And yes, custom URL mapping implementations are also supported with `Metadata`_ and `Macros`_.
 
 Creating the controller
 -----------------------
 
-At last, we arrive at the much anticipated step of creating our controller! This is the place where the request will actually be processed.
+At last, we arrive at the much anticipated step of creating our controller!
 
 Here is the content of **src/hello/HelloController.hx**:
 
@@ -171,14 +177,13 @@ Here is the content of **src/hello/HelloController.hx**:
   import harfang.controller.AbstractController;
   
   /**
-   * And here is our controller! This is where requests are handled!
+   * And here is our controller! This is where you can process requests!
    */
   class HelloController extends AbstractController {
       
       /**
        * The index action
        */
-      @URL("^/$")
       public function index() : Void {
           Lib.print("Hello world!");
       }
@@ -186,28 +191,32 @@ Here is the content of **src/hello/HelloController.hx**:
       /**
        * The greet action, where we greet a guest using a name found in the URL
        */
-      @URL("^/([a-zA-Z]+)/$")
       public function greet(name : String) : Void {
           Lib.print("Hello " + name + "!");
       }
   
   }
 
-The controller defines two actions - **index** and **greet**. The **index** action, as you can see from the URL metadata tag, will just print "Hello world!" when the user enters the root URL. The **greet** action will print the name that has been sent in the URL. For example, entering the URL "/alice" will actually cause the *greet* method to print "Hello alice!".
+The controller defines two actions : **index** and **greet**. The **index** action will just print "Hello world!" when the user enters the root URL ("/"). The **greet** action will print the name that has been sent in the URL. For example, entering the URL "/alice" will actually cause the *greet* method to print "Hello alice!".
 
-Since we defined in our **HelloModule** that the **URL** meta tag would be scanned for URLs, we can see here which URLs is bound to which method.
-
-As you can see, the URLs here are defined using regular expressions. **ERegURLMappingFactory** creates **ERegURLMapping** instances.**ERegURLMapping** is the default **URLMapping** implementation that is provided by the Harfang framework. This implementation lets you map controller methods to URLs using regular expressions in which capture groups (groups enclosed in parentheses in the regex) are sent to the controller's method as string parameters.
-
-The controller makes use of neko Lib's "print" method. However, should you have used the PHP target, you would have used php Lib's "print".
+The controller makes use of `Neko Lib`_'s "print" method. However, should you have used the PHP target, you would have used `PHP Lib`_'s "print".
 
 Compiling and running
 ---------------------
 
-Now, we are ready to compile and run the project! Go to the project's root folder and run **haxe build.hxml**. This should create an "index.n" file in the "out" folder. Navigate to the "out" folder and run the following command::
+We are now ready to compile and run the project! Go to the project's root folder and run **haxe build.hxml**. This should create an "index.n" file in the "out" folder. Navigate to the "out" folder and run the following command::
 
   nekotools server -rewrite
 
-This will launch Neko's test server. Go to the address specified in the command's output in your browser using the HTTP protocol. It should display "Hello world!". If you go to "/alice", it should display "Hello alice!".
+This will launch Neko's test server. Using a browser, go to the address specified in the command's output using the HTTP protocol. It should display "Hello world!". If you go to "/alice", it should display "Hello alice!".
 
 You have now written your first Harfang controller!
+
+Up next : Using class Metadata_ and Macros_ to generate your URL mappings!
+
+.. [1] `Inversion of control <https://en.wikipedia.org/wiki/Inversion_of_control>`_
+.. _Metadata: http://haxe.org/manual/lf-metadata.html
+.. _Macros: http://haxe.org/manual/macro.html
+.. _EReg: http://api.haxe.org/EReg.html
+.. _Neko Lib: http://api.haxe.org/neko/Lib.html
+.. _PHP Lib: http://api.haxe.org/php/Lib.html
