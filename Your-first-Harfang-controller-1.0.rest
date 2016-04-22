@@ -220,4 +220,4 @@ Up next : `Using class Metadata and Macros to generate your URL mappings`_!
 .. _EReg: http://api.haxe.org/EReg.html
 .. _Neko Lib: http://api.haxe.org/neko/Lib.html
 .. _PHP Lib: http://api.haxe.org/php/Lib.html
-.. Using class Metadata and Macros to generate your URL mappings: Using-class-Metadata-to-generate-URL-Mappings-1.0
+.. _Using class Metadata and Macros to generate your URL mappings: Using-class-Metadata-to-generate-URL-Mappings-1.0
