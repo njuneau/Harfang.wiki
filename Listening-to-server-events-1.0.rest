@@ -37,7 +37,7 @@ The interface supporting these events is **ServerEventListener**. Here's an exam
          *
          * @param configuration The configuration that is used to start the application
          */
-        public function onStart(configuration : ServerConfiguration) : Void;
+        public function onStart(configuration : ServerConfiguration) : Void {}
 
         /**
          * Application close event. Called before the server configuration object is
