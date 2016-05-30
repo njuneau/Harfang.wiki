@@ -1,2 +1,0 @@
-Anatomy of the framework
-------------------------
