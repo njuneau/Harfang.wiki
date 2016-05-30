@@ -3,8 +3,17 @@ Here you find information about developing applications using Harfang and also s
 Tutorials
 `````````
 
+The basics
+~~~~~~~~~~
+
 * `Your first Harfang controller (Version 1.0) <Your-first-Harfang-controller-1.0>`_
 * `Using class Metadata to generate URL mappings (Version 1.0) <Using-class-Metadata-to-generate-URL-Mappings-1.0>`_
+* `Listening to server events (Version 1.0) <Listening-to-server-events-1.0>`_
+
+Advanced
+~~~~~~~~
+
+* `Creating your own URL Mapping implementation (Version 1.0) <Creating-your-own-url-mapping-implementation-1.0>`
 
 Guides
 ``````
