@@ -13,7 +13,7 @@ The basics
 Advanced
 ~~~~~~~~
 
-* `Creating your own URL Mapping implementation (Version 1.0) <Creating-your-own-url-mapping-implementation-1.0>`
+* `Creating your own URL Mapping implementation (Version 1.0) <Creating-your-own-url-mapping-implementation-1.0>`_
 
 Guides
 ``````
