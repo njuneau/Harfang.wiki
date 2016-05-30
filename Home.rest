@@ -22,11 +22,14 @@ Releases
 * 0.2 (Released 2012-04-20)
 * 0.1 (Released 2011-08-22)
 
-Framework goals and target audience
------------------------------------
+Meta information
+----------------
 
 Take a look here_ to learn more about the framework and if it fits your needs.
 
+Want to take a peek under the hood? Head over to the `framework anatomy`_!
+
 .. _here: Framework-goals
+.. _framework anatomy: Framework-anatomy
 .. _Current documentation for version 1.0.0: Current-documentation
 .. _`1.0.0`: https://github.com/njuneau/Harfang/milestones/1.0.0
