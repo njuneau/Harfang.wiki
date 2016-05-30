@@ -8,6 +8,11 @@ What is Harfang?
 
 Harfang is a small Web framework written for the Haxe programming language. It targets PHP and Neko.
 
+Getting started
+---------------
+
+* `Current documentation for version 1.0.0`_
+
 Releases
 --------
 
@@ -23,4 +28,5 @@ Framework goals and target audience
 Take a look here_ to learn more about the framework and if it fits your needs.
 
 .. _here: Framework-goals
+.. _Current documentation for version 1.0.0: Current-documentation
 .. _`1.0.0`: https://github.com/njuneau/Harfang/milestones/1.0.0
