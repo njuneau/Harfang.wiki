@@ -1,0 +1,120 @@
+**WARNING** This document is  work in progress.
+
+**WARNING** This document is written for Harfang 1.0, which is not yet released. See the main `Documentation <Documentation>`_ article for previous releases' documentation
+
+Summary
+-------
+
+While controllers are useful to handle most of your application's control logic, there are some cases like handling exceptions or performing certain tasks during the life cycle of the application that can be done outside of them.
+
+You may have noticed that Harfang does not perform any special action when no URL can be mapped to a controller. You may also have noticed that the HTTP response is in no way bootstrapped. A more thorough explanation can be found in the `Framework Anatomy`_ page, so we will focus on the how-to here.
+
+Server events
+-------------
+
+The Harfang framework will send events throughout various life cycle phases of the application. The following events can be listened to:
+
+#. Application startup
+#. Application close
+#. Controller dispatch
+#. Controller dispatch interruption
+#. HTTP Error
+#. Error
+
+The interface supporting these events is **ServerEventListener**. Here's an example listener implementation:
+
+.. code:: haxe
+
+    package ;
+
+    import harfang.event.ServerEventListener;
+
+    class MyAppListener implements ServerEventListener {
+
+        /**
+         * Application start event. Called after the server configuration object is
+         * initialized.
+         *
+         * @param configuration The configuration that is used to start the application
+         */
+        public function onStart(configuration : ServerConfiguration) : Void;
+
+        /**
+         * Application close event. Called before the server configuration object is
+         * closed.
+         *
+         * @param configuration The configuration that has been used throughout the application
+         */
+        public function onClose(configuration : ServerConfiguration): Void {}
+
+        /**
+         * Dispatch event - called when the queried URL corresponds to a controller
+         * (the URL has been dispatched). The event is only triggered when the
+         * controller's "handleRequest" returns true.
+         *
+         * @param urlMapping The URL mapping that was matched
+         * @param requestInfo The request information
+         */
+        public function onDispatch(urlMapping : URLMapping, requestInfo : RequestInfo) : Void {}
+
+        /**
+         * Interrupted dispatch event - called when the URL dispatcher manages to
+         * find the controller and method to call but that the controller's
+         * handleRequest method returns false.
+         *
+         * @param urlMapping The URL mapping that was matched
+         * @param requestInfo The request information
+         */
+        public function onDispatchInterrupted(urlMapping : URLMapping, requestInfo : RequestInfo) : Void {}
+
+        /**
+         * HTTP Error event - called when the server encounters a HTTP error
+         * during URL dispatching or controller operations. Usually, these are
+         * 404 or 500 errors.
+         *
+         * @param exception The exception that was thrown
+         */
+        public function onHTTPError(exception : HTTPException) : Void {}
+
+        /**
+         * Error event - called when the server encounters errors that are not
+         * covered by HTTP status codes.
+         *
+         * @param exception The exception that was thrown
+         */
+        public function onError(exception : Exception) : Void {}
+    }
+
+You would then add this listener in your configuration:
+
+.. code:: haxe
+
+    package ;
+
+    import harfang.configuration.AbstractServerConfiguration;
+
+    class MyConfig extends AbstractServerConfiguration {
+
+        public override function init() : Void {
+            super.init();
+            this.addServerEventListener(new MyAppListener());
+        }
+
+    }
+
+Server events are a good way to perform error handling in a way that is global to the application. If your controllers also handle similar input and output types, it can be a good place to bootstrap your HTTP response (although this could also be performed from the Controller's *beforeRequest* method).
+
+HTTPException vs Exception
+--------------------------
+
+You may have noticed that there are two error handling events:
+
+#. onHTTPError
+#. onError
+
+The first type of events is used to handle errors that can reliably be translated to a HTTP status code. For example, when the URL dispatcher is unable to find a matching controller, it will throw a NotFoundException. NotFoundException is a HTTPException with a status code of 404.
+
+The second type of events is used to handle error which are not necessarily mapped to a HTTP status code - see it as a fallback for any unhandled exceptions. For example, you may have specific HTML pages for *404 not found*, *403 forbidden* or `418 I'm a teapot`_. Some errors, however, can not be treated in a any specific way. You may want to treat them using a 500 message, or maybe you want to send an email because it is a critical error. Or both. If any error falls outside the spectrum of clear HTTP status codes, they should treated with *onError*.
+
+.. _Framework Anatomy: Framework-anatomy
+.. _418 I'm a teapot : https://tools.ietf.org/html/rfc2324
