@@ -114,7 +114,7 @@ You may have noticed that there are two error handling events:
 
 The first type of events is used to handle errors that can reliably be translated to a HTTP status code. For example, when the URL dispatcher is unable to find a matching controller, it will throw a NotFoundException. NotFoundException is a HTTPException with a status code of 404.
 
-The second type of events is used to handle errors which are not necessarily mapped to a HTTP status code - see it as a fall-back for any unhandled exceptions. For example, you may have specific HTML pages for *404 not found*, *403 forbidden* or `418 I'm a teapot`_. Some errors, however, can not be treated in a any specific way. You may want to treat them using a 500 message, or maybe you want to send an email because it is a critical error. Or both. If any error falls outside the spectrum of clear HTTP status codes, they should treated with *onError*.
+The second type of events is used to handle errors which are not necessarily mapped to a HTTP status code - see it as a fall-back for any unhandled exceptions. For example, you may have specific HTML pages for *404 not found*, *403 forbidden* or `418 I'm a teapot`_. Some errors, however, cannot be treated in a any specific way. You may want to treat them using a 500 message, or maybe you want to send an email because it is a critical error. Or both. If any error falls outside the spectrum of clear HTTP status codes, they should treated with *onError*.
 
 .. _Framework Anatomy: Framework-anatomy
 .. _418 I'm a teapot : https://tools.ietf.org/html/rfc2324
