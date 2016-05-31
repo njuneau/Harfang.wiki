@@ -1,10 +1,16 @@
 Navigation
 ==========
 
-* `Home <Home>`_
-* `Documentation <Documentation>`_
+`Home <Home>`_
 
-  * `Current <Current-documentation>`_
-  * `Legacy (Leads to the old Haxe wiki) <http://old.haxe.org/com/libs/harfang>`_
+Documentation
+-------------
 
+* `Current <Current-documentation>`_
+* `Legacy (Leads to the old Haxe wiki) <http://old.haxe.org/com/libs/harfang>`_
+
+Architecture
+------------
+
+* `Framework anatomy <Framework-anatomy>`
 * `Framework goals <Framework-goals>`_
