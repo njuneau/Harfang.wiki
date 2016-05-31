@@ -15,8 +15,8 @@ Advanced
 
 * `Creating your own URL Mapping implementation (Version 1.0) <Creating-your-own-url-mapping-implementation-1.0>`_
 
-Guides
-``````
+Architecture
+````````````
 
 * `Anatomy of the framework <Framework-anatomy>`_
 * `Contributing code <Contributing-code>`_
