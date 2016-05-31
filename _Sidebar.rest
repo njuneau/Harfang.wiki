@@ -6,7 +6,7 @@ Navigation
 Documentation
 -------------
 
-* `Current <Current-documentation>`_
+* `Current <Documentation>`_
 * `Legacy (Leads to the old Haxe wiki) <http://old.haxe.org/com/libs/harfang>`_
 
 Architecture
