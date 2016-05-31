@@ -1,5 +1,10 @@
 This is a page where some of the underlying architectural decisions are highlighted.
 
+Summary of the application life cycle
+-------------------------------------
+
+`[WIP]`
+
 Design decisions
 ----------------
 
