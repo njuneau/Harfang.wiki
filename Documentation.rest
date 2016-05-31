@@ -19,4 +19,8 @@ Architecture
 ````````````
 
 * `Anatomy of the framework <Framework-anatomy>`_
-* `Contributing code <Contributing-code>`_
+
+Collaboration
+`````````````
+
+* `Contributing <Contributing>`_
