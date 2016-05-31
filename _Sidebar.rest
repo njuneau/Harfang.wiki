@@ -12,5 +12,5 @@ Documentation
 Architecture
 ------------
 
-* `Framework anatomy <Framework-anatomy>`
+* `Framework anatomy <Framework-anatomy>`_
 * `Framework goals <Framework-goals>`_
