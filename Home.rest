@@ -1,33 +1,33 @@
-Harfang Web framework
-=====================
+Harfang Control framework
+=========================
 
 Welcome to Harfang's official documentation. You will find here documentation that was previously found on Haxe's community wiki alongside information regarding new releases.
 
-What is Harfang?
-----------------
-
-Harfang is a small Web framework written for the Haxe programming language. It targets PHP and Neko.
-
-Getting started
----------------
+Getting stuff done
+------------------
 
 * `Current documentation for version 1.0.0`_
 
+Meta information
+----------------
+
+What is Harfang?
+````````````````
+
+Harfang is a small (Web) Controller framework written for the Haxe programming language. It targets PHP and Neko.
+
+Take a look here_ to learn more about the framework and if it fits your needs.
+
+Want to take a peek under the hood? Head over to the `framework anatomy`_!
+
 Releases
---------
+````````
 
 * `1.0.0`_ (In development as the 0.5 branch)
 * 0.4 (Released 2013-08-07)
 * 0.3 (Released on 2012-11-25)
 * 0.2 (Released 2012-04-20)
 * 0.1 (Released 2011-08-22)
-
-Meta information
-----------------
-
-Take a look here_ to learn more about the framework and if it fits your needs.
-
-Want to take a peek under the hood? Head over to the `framework anatomy`_!
 
 .. _here: Framework-goals
 .. _framework anatomy: Framework-anatomy
