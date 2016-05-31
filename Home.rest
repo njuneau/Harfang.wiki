@@ -1,8 +1,6 @@
 Harfang Control framework
 =========================
 
-Welcome to Harfang's official documentation. You will find here documentation that was previously found on Haxe's community wiki alongside information regarding new releases.
-
 Getting stuff done
 ------------------
 
