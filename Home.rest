@@ -29,5 +29,5 @@ Releases
 
 .. _here: Framework-goals
 .. _framework anatomy: Framework-anatomy
-.. _Current documentation for version 1.0.0: Current-documentation
+.. _Current documentation for version 1.0.0: Documentation
 .. _`1.0.0`: https://github.com/njuneau/Harfang/milestones/1.0.0
