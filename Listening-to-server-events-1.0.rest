@@ -1,7 +1,5 @@
 **WARNING** This document is  work in progress.
 
-**WARNING** This document is written for Harfang 1.0, which is not yet released. See the main `Documentation <Documentation>`_ article for previous releases' documentation
-
 Summary
 -------
 
