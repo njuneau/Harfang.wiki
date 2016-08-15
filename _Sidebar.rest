@@ -6,6 +6,7 @@ Navigation
 Documentation
 -------------
 
+* `API`_
 * `Current <Documentation>`_
 * `Legacy (Leads to the old Haxe wiki) <http://old.haxe.org/com/libs/harfang>`_
 
@@ -14,3 +15,5 @@ Architecture
 
 * `Framework anatomy <Framework-anatomy>`_
 * `Framework goals <Framework-goals>`_
+
+.. _API: https://njuneau.github.io/harfangweb/docs/api/1.0.0
