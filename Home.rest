@@ -5,6 +5,7 @@ Getting stuff done
 ------------------
 
 * `Current documentation for version 1.0.0`_
+* `API documentation for version 1.0.0`_
 
 Meta information
 ----------------
@@ -30,4 +31,5 @@ Releases
 .. _here: Framework-goals
 .. _framework anatomy: Framework-anatomy
 .. _Current documentation for version 1.0.0: Documentation
+.._ API documentation for version 1.0.0: https://njuneau.github.io/harfangweb/docs/api/1.0.0
 .. _`1.0.0`: https://github.com/njuneau/Harfang/milestones/1.0.0
